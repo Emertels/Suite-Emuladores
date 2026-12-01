@@ -8,6 +8,39 @@
 
 ---
 
+## [18.30] - 01/12/2026
+
+### Adicionado
+* **Motor Multi-Camadas Oficial para Ryujinx & Ryujinx-Canary:**
+  * Restabelecida a prioridade da API oficial `update.ryujinx.app` (timeout ampliado para 5s) apontando diretamente para os novos repositórios oficiais no Forgejo (`git.ryujinx.app/projects/Ryubing/releases` e `git.ryujinx.app/Ryubing/Canary/releases`).
+  * Adicionada raspagem HTML direta no Forgejo oficial como segunda camada de contingência, mantendo o mirror comunitário `ewigl/ryubing-canary-mirror` como terceira camada de redundância para o Canary.
+  * Removidos os repositórios antigos inoperantes (`GRID0-net/GRID0-ryujinx` e `NextendoNetwork/Ryujinx-Nextendo`, erro 404).
+* **Fallback Automático no GitHub Releases para Gearboy & GearSystem:**
+  * O motor `Scrape` agora realiza fallback automático para as releases oficiais no GitHub (`drhelius/Gearboy` e `drhelius/Gearsystem` buscando `windows-x64.zip`) caso o `nightly.link` apresente instabilidade.
+
+### Melhorado
+* **Início Instantâneo de Downloads e Precisão de Rede:**
+  * Eliminada a requisição síncrona `HEAD` redundante que ocorria antes de cada download em `Update-Emu`, removendo até 5 segundos de espera desnecessária por arquivo e iniciando as transferências imediatamente via `HttpClient` persistente.
+  * Adicionado `-TimeoutSec 5` na verificação inicial do 7-Zip (`7-zip.org`) e timeouts padronizados nas consultas de APIs/Web Scrapers para impedir congelamentos na fila.
+  * Cálculo exato do tamanho final em MB lido diretamente do arquivo gravado em disco após a conclusão.
+* **Exibição Limpa e Nativa do Idioma no Cabeçalho:**
+  * Removida a redundância `[Language / Idioma: Português]`.
+  * Implementada a chave `'LangHeader'` nos 10 dicionários de idioma, exibindo apenas o rótulo nativo correspondente ao sistema operacional (ex.: `[Idioma: Português]`, `[Language: English]`, `[Idioma: Español]`, `[Langue: Français]`, `[Sprache: Deutsch]`, etc.).
+* **Segurança Reforçada e Janela Persistente:**
+  * Validação prévia de esquema `http(s)://` antes de iniciar qualquer download.
+  * Bloqueio de segurança em `Extract-And-Flatten`: arquivos `.exe` e `.dll` existentes só são removidos após confirmar que a pasta temporária de extração existe e contém arquivos válidos (`Count -gt 0`), impedindo perda de dados por arquivos compactados vazios.
+  * Reforço no bloco `finally`: o encerramento agora exige explicitamente o pressionamento da tecla `ENTER` (`[ConsoleKey]::Enter`) após a drenagem do buffer, impedindo que qualquer outra tecla acidental feche a janela de resumo.
+* **Documentação Atualizada:**
+  * Atualização completa dos arquivos `README.md`, `README-PT-BR.md`, `README-EN.md`, `AGENTS*.md` e lançadores `.bat` para a versão `18.30`.
+
+### Corrigido
+* **EmulationStation-DE (ES-DE) Restaurado:**
+  * Diante do bloqueio `HTTP 403` (Cloudflare) na API do GitLab, o motor `GitLab_API` foi reescrito para extrair o pacote portátil oficial (`x64_Portable.zip`) diretamente do site oficial `https://es-de.org/`, mantendo a API do GitLab apenas como fallback secundário.
+* **Remoção Preventiva do Citron-Neo (DMCA HTTP 451):**
+  * Os repositórios `citron-neo/CI`, `citron-neo/emulator` e `citron-neo/PR` foram bloqueados no GitHub por DMCA (`HTTP 451`), e o servidor alternativo `git.citron-emu.org` encontra-se offline. A chamada do `Citron-Neo` foi desativada (comentada) na fila ativa para evitar falsos erros nas estatísticas finais, mantendo `"citron*"` na lista de encerramento automático de processos.
+
+---
+
 ## 🚀 [18.20] - 15/10/2026
 
 ### Adicionado

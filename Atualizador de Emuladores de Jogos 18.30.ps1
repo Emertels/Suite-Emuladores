@@ -26,8 +26,9 @@ if (-not $Lang -or $Lang.ToLower() -notin $SupportedLangs) {
 
 $Global:I18N = @{
     'pt' = @{
+        'LangHeader' = 'Idioma';
         'LangLabel' = 'Português';
-        'Title' = 'ATUALIZADOR DE EMULADORES 18.20';
+        'Title' = 'ATUALIZADOR DE EMULADORES 18.30';
         'By' =  'By: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sessão iniciada:';
@@ -71,8 +72,9 @@ $Global:I18N = @{
         'NetworkFail' = 'Falha de rede'
     };
     'en' = @{
+        'LangHeader' = 'Language';
         'LangLabel' = 'English';
-        'Title' = 'EMULATOR UPDATER 18.20';
+        'Title' = 'EMULATOR UPDATER 18.30';
         'By' =  'By: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Session started:';
@@ -116,8 +118,9 @@ $Global:I18N = @{
         'NetworkFail' = 'Network failure'
     };
     'es' = @{
+        'LangHeader' = 'Idioma';
         'LangLabel' = 'Español';
-        'Title' = 'ACTUALIZADOR DE EMULADORES 18.20';
+        'Title' = 'ACTUALIZADOR DE EMULADORES 18.30';
         'By' = 'Por: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sesión iniciada:';
@@ -161,8 +164,9 @@ $Global:I18N = @{
         'NetworkFail' = 'Fallo de red'
     };
     'fr' = @{
+        'LangHeader' = 'Langue';
         'LangLabel' = 'Français';
-        'Title' = 'MISE À JOUR D''ÉMULATEURS 18.20';
+        'Title' = 'MISE À JOUR D''ÉMULATEURS 18.30';
         'By' = 'Par : Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Session commencée :';
@@ -206,8 +210,9 @@ $Global:I18N = @{
         'NetworkFail' = 'Échec réseau'
     };
     'de' = @{
+        'LangHeader' = 'Sprache';
         'LangLabel' = 'Deutsch';
-        'Title' = 'EMULATOR-AKTUALISIERER 18.20';
+        'Title' = 'EMULATOR-AKTUALISIERER 18.30';
         'By' = 'Von: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sitzung gestartet:';
@@ -251,8 +256,9 @@ $Global:I18N = @{
         'NetworkFail' = 'Netzwerkfehler'
     };
     'it' = @{
+        'LangHeader' = 'Lingua';
         'LangLabel' = 'Italiano';
-        'Title' = 'AGGIORNATORE DI EMULATORI 18.20';
+        'Title' = 'AGGIORNATORE DI EMULATORI 18.30';
         'By' = 'Di: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sessione avviata:';
@@ -296,8 +302,9 @@ $Global:I18N = @{
         'NetworkFail' = 'Errore di rete'
     };
     'ja' = @{
+        'LangHeader' = '言語';
         'LangLabel' = '日本語';
-        'Title' = 'エミュレータアップデータ 18.20';
+        'Title' = 'エミュレータアップデータ 18.30';
         'By' = '作成者: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'セッション開始:';
@@ -341,8 +348,9 @@ $Global:I18N = @{
         'NetworkFail' = 'ネットワーク障害'
     };
     'zh' = @{
+        'LangHeader' = '语言';
         'LangLabel' = '简体中文';
-        'Title' = '模拟器更新器 18.20';
+        'Title' = '模拟器更新器 18.30';
         'By' = '作者: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = '会话已启动:';
@@ -386,8 +394,9 @@ $Global:I18N = @{
         'NetworkFail' = '网络失败'
     };
     'ru' = @{
+        'LangHeader' = 'Язык';
         'LangLabel' = 'Русский';
-        'Title' = 'ОБНОВИТЕЛЬ ЭМУЛЯТОРОВ 18.20';
+        'Title' = 'ОБНОВИТЕЛЬ ЭМУЛЯТОРОВ 18.30';
         'By' = 'Автор: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Сессия начата:';
@@ -431,8 +440,9 @@ $Global:I18N = @{
         'NetworkFail' = 'Сбой сети'
     };
     'ko' = @{
+        'LangHeader' = '언어';
         'LangLabel' = '한국어';
-        'Title' = '에뮬레이터 업데이터 18.20';
+        'Title' = '에뮬레이터 업데이터 18.30';
         'By' = '제작: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = '세션 시작됨:';
@@ -505,7 +515,7 @@ $7z = $7zPaths | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $7z -and (Get-Command "7z.exe" -ErrorAction SilentlyContinue)) { $7z = "7z.exe" }
 
 try {
-    $html7z = (Invoke-WebRequest -Uri "https://www.7-zip.org/download.html" -UseBasicParsing -UserAgent $UA_Chrome -ErrorAction Stop).Content
+    $html7z = (Invoke-WebRequest -Uri "https://www.7-zip.org/download.html" -UseBasicParsing -UserAgent $UA_Chrome -TimeoutSec 5 -ErrorAction Stop).Content
     $link7z = ([regex]'href="(https://github\.com/ip7z/7zip/releases/download/[^"]*x64\.exe)"').Matches($html7z) |
               ForEach-Object { $_.Groups[1].Value } | Select-Object -First 1
 
@@ -612,7 +622,7 @@ try {
     Write-Host $SessionText.PadRight(45) -NoNewline -ForegroundColor Gray
     Write-Host "       $((T 'Author'))" -ForegroundColor White
     Write-Host "==========================================================================" -ForegroundColor DarkCyan
-    Write-Host " [Language / Idioma: $($Global:I18N[$Global:CurrentLang]['LangLabel'])]`n" -ForegroundColor DarkYellow
+    Write-Host " [$((T 'LangHeader')): $($Global:I18N[$Global:CurrentLang]['LangLabel'])]`n" -ForegroundColor DarkYellow
      
     $WarnY = try { [Console]::CursorTop } catch { -1 } 
     for ($i = 3; $i -ge 1; $i--) { 
@@ -878,7 +888,7 @@ try {
             } 
         } 
          
-        if (-not (Test-Path -LiteralPath $ExtractTemp)) { throw "Pasta de extração bloqueada/removida pelo sistema." } 
+        if (-not (Test-Path -LiteralPath $ExtractTemp) -or ((Get-ChildItem -LiteralPath $ExtractTemp -Force -ErrorAction SilentlyContinue).Count -eq 0)) { throw "Pasta de extração vazia ou bloqueada pelo sistema." } 
          
         $Source = if ((Get-ChildItem -LiteralPath $ExtractTemp -ErrorAction SilentlyContinue).Count -eq 1 -and (Get-ChildItem -LiteralPath $ExtractTemp -ErrorAction SilentlyContinue)[0].PSIsContainer) { (Get-ChildItem -LiteralPath $ExtractTemp -ErrorAction SilentlyContinue)[0].FullName } else { $ExtractTemp } 
          
@@ -1173,11 +1183,21 @@ try {
                 } 
             } 
             elseif ($Type -eq "GitLab_API") { 
-                $ApiUrl = "https://gitlab.com/api/v4/projects/es-de%2Femulationstation-de/releases" 
-                $Rel = Invoke-RestMethod -Uri $ApiUrl -ErrorAction Stop 
-                $Asset = $Rel[0].assets.links | Where-Object { $_.url -match "x64_Portable\.zip" -or $_.name -match "x64_Portable\.zip" } | Select-Object -First 1 
-                if ($Asset) { $Urls += $Asset.url } 
-                else { throw "Link GitLab não encontrado" } 
+                $EsDeUrl = $null
+                try {
+                    $esHtml = (Invoke-WebRequest -Uri "https://es-de.org/" -UseBasicParsing -Headers $Header -TimeoutSec 10 -ErrorAction Stop).Content
+                    if ($esHtml -match 'href=["'']([^"'']*x64_Portable\.zip)["'']') {
+                        $EsDeUrl = $matches[1]
+                    }
+                } catch {}
+                if (-not $EsDeUrl) {
+                    $ApiUrl = "https://gitlab.com/api/v4/projects/es-de%2Femulationstation-de/releases" 
+                    $Rel = Invoke-RestMethod -Uri $ApiUrl -Headers $Header -TimeoutSec 10 -ErrorAction Stop 
+                    $Asset = $Rel[0].assets.links | Where-Object { $_.url -match "x64_Portable\.zip" -or $_.name -match "x64_Portable\.zip" } | Select-Object -First 1 
+                    if ($Asset) { $EsDeUrl = $Asset.url }
+                }
+                if ($EsDeUrl) { $Urls += $EsDeUrl } 
+                else { throw "Link ES-DE não encontrado" } 
             } 
             elseif ($Type -eq "AppVeyor_Snes9x") { 
                 $x86Url = ""; $x64Url = "" 
@@ -1262,8 +1282,20 @@ try {
                 if ($T) { $Urls += "https://builds.ppsspp.org/builds/$($T.description)/$($T.builds.Windows[0])" } 
             } 
             elseif ($Type -eq "Scrape") { 
-                $html = (Invoke-WebRequest -Uri $DirectLink -UseBasicParsing).Content 
-                if ($html -match 'href="([^"]+windows-x64\.zip)"') { $Urls += $matches[1] } 
+                try {
+                    $html = (Invoke-WebRequest -Uri $DirectLink -UseBasicParsing -UserAgent $UA_Chrome -TimeoutSec 8 -ErrorAction Stop).Content 
+                    if ($html -match 'href="([^"]+windows-x64\.zip)"') { $Urls += $matches[1] } 
+                } catch {}
+                if ($Urls.Count -eq 0 -and $DirectLink -match "github\.com|nightly\.link/([^/]+/[^/]+)/") {
+                    $ghRepoFallback = if ($DirectLink -match "nightly\.link/([^/]+/[^/]+)/") { $matches[1] } else { "" }
+                    if ($ghRepoFallback) {
+                        try {
+                            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$ghRepoFallback/releases/latest" -Headers $Header -TimeoutSec 6 -ErrorAction Stop
+                            $asset = $rel.assets | Where-Object { $_.name -match "windows-x64\.zip$" } | Select-Object -First 1
+                            if ($asset) { $Urls += $asset.browser_download_url }
+                        } catch {}
+                    }
+                }
             } 
             elseif ($Type -eq "BizHawk_Dev") {
                 $bizUrl = $null
@@ -1303,20 +1335,26 @@ try {
             elseif ($Type -eq "RyujinxAPI") { 
                 $RyuUrl = $null 
                 try { 
-                    $ApiRes = Invoke-RestMethod -Uri "https://update.ryujinx.app/latest/query?os=win&arch=amd64&rc=$Repo" -UserAgent "Ryujinx/1.0" -TimeoutSec 2 -ErrorAction Stop 
+                    $ApiRes = Invoke-RestMethod -Uri "https://update.ryujinx.app/latest/query?os=win&arch=amd64&rc=$Repo" -UserAgent "Ryujinx/1.0" -TimeoutSec 5 -ErrorAction Stop 
                     if ($ApiRes -and $ApiRes.download_url) { $RyuUrl = $ApiRes.download_url } 
                 } catch { } 
 
-                if (-not $RyuUrl) { 
-                    $ryuRepos = if ($Repo -eq "canary") { 
-                        @("ewigl/ryubing-canary-mirror", "ADEMOLA200/Ryujinx-Canary-Builds") 
-                    } else { 
-                        @("GRID0-net/GRID0-ryujinx", "NextendoNetwork/Ryujinx-Nextendo") 
-                    } 
+                if (-not $RyuUrl) {
+                    $forgeUrl = if ($Repo -eq "canary") { "https://git.ryujinx.app/Ryubing/Canary/releases" } else { "https://git.ryujinx.app/projects/Ryubing/releases" }
+                    try {
+                        $fHtml = (Invoke-WebRequest -Uri $forgeUrl -UserAgent $UA_Chrome -UseBasicParsing -TimeoutSec 8 -ErrorAction Stop).Content
+                        if ($fHtml -match 'href="([^"]*releases/download/[^"]*win_x64\.(zip|7z))"') {
+                            $dl = $matches[1]
+                            $RyuUrl = if ($dl -match "^http") { $dl } else { "https://git.ryujinx.app$dl" }
+                        }
+                    } catch {}
+                }
 
+                if (-not $RyuUrl -and $Repo -eq "canary") { 
+                    $ryuRepos = @("ewigl/ryubing-canary-mirror", "ADEMOLA200/Ryujinx-Canary-Builds") 
                     foreach ($rRepo in $ryuRepos) { 
                         try { 
-                            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$rRepo/releases" -Headers $Header -TimeoutSec 3 -ErrorAction Stop 
+                            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$rRepo/releases" -Headers $Header -TimeoutSec 5 -ErrorAction Stop 
                             foreach ($r in $rel) { 
                                 $asset = $r.assets | Where-Object { $_.name -match "win.*x64\.zip$|win_x64\.zip$" } | Select-Object -First 1 
                                 if (-not $asset) { 
@@ -1326,27 +1364,9 @@ try {
                             } 
                         } catch { 
                             try { 
-                                $resp = Invoke-WebRequest -Uri "https://github.com/$rRepo/releases" -UserAgent $UA_Chrome -UseBasicParsing -TimeoutSec 5 -ErrorAction Stop 
-                                $tagMatches = [regex]::Matches($resp.Content, 'href="/' + [regex]::Escape($rRepo) + '/releases/tag/([^"]+)"') 
-                                foreach ($tm in $tagMatches) { 
-                                    $t = $tm.Groups[1].Value 
-                                    $assetsUrl = "https://github.com/$rRepo/releases/expanded_assets/$t" 
-                                    $aResp = Invoke-WebRequest -Uri $assetsUrl -UserAgent $UA_Chrome -UseBasicParsing -TimeoutSec 5 -ErrorAction Stop 
-                                    $dlMatches = [regex]::Matches($aResp.Content, 'href="([^"]*releases/download/[^"]+)"') 
-                                     
-                                    $mZip = $null; $m7z = $null 
-                                    foreach ($dm in $dlMatches) { 
-                                        $dl = $dm.Groups[1].Value 
-                                        if ($dl -match "win.*x64\.zip$|win_x64\.zip$") { 
-                                            $mZip = if ($dl -match "^http") { $dl } else { "https://github.com$dl" } 
-                                            break 
-                                        } elseif ($dl -match "win.*x64\.7z$|win_x64\.7z$") { 
-                                            if (-not $m7z) { $m7z = if ($dl -match "^http") { $dl } else { "https://github.com$dl" } } 
-                                        } 
-                                    } 
-                                    if ($mZip) { $RyuUrl = $mZip; break } 
-                                    if ($m7z) { $RyuUrl = $m7z; break } 
-                                } 
+                                $webAssets = Get-GitHubReleaseAssetsWeb $rRepo
+                                $mZip = $webAssets | Where-Object { $_ -match "win.*x64\.(zip|7z)$" } | Select-Object -First 1
+                                if ($mZip) { $RyuUrl = $mZip }
                             } catch {} 
                         } 
                         if ($RyuUrl) { break } 
@@ -1493,13 +1513,8 @@ try {
                     
                     $UrlUA = if ($Type -eq "RyujinxAPI" -and $Url -match "ryujinx\.app") { "Ryujinx/1.0" } else { $UA_Chrome } 
                     
-                    $SizeMB = 0 
-                    try { 
-                        $reqH = [System.Net.WebRequest]::Create($Url); $reqH.Method = "HEAD"; $reqH.Timeout = 5000; $reqH.UserAgent = $UrlUA 
-                        $resH = $reqH.GetResponse(); $SizeMB = [Math]::Round($resH.ContentLength / 1MB, 2); $resH.Close() 
-                    } catch { $SizeMB = 0 } 
-
-                    $DispSize = if ($SizeMB -gt 0) { "($SizeMB MB)" } else { "" } 
+                    if ($Url -notmatch "^https?://") { throw "URL inválida" }
+                    $SizeMB = 0
                     
                     Write-Host (T 'Downloading' $FaqN) -NoNewline -ForegroundColor White 
                     
@@ -1596,7 +1611,7 @@ try {
     Update-Emu "BizHawk-dev" "BizHawk_Dev" "TASEmulators/BizHawk" "PUT_YOUR_DIRECTORY_HERE\_Outros\BizHawk_devbuild" "" 
     Update-Emu "bsnes" "GitHub" "bsnes-emu/bsnes" "PUT_YOUR_DIRECTORY_HERE\Super Nintendo\Bsnes-Nightly-v115" "windows" 
     Update-Emu "Cemu" "GitHub" "cemu-project/Cemu" "PUT_YOUR_DIRECTORY_HERE\Nintendo Wii U\Cemu" "windows-x64" 
-    Update-Emu "Citron-Neo" "GitHub_Tag" "citron-neo/CI" "PUT_YOUR_DIRECTORY_HERE\Nintendo Switch\Citron-NEO (Nightly)-x64" "windows" "nightly-windows" -IsSwitch
+    # [DESCONTINUADO - DMCA GitHub HTTP 451] Update-Emu "Citron-Neo" "GitHub_Tag" "citron-neo/CI" "PUT_YOUR_DIRECTORY_HERE\Nintendo Switch\Citron-NEO (Nightly)-x64" "windows" "nightly-windows" -IsSwitch
     Update-Emu "Cxbx-Reloaded" "GitHub" "Cxbx-Reloaded/Cxbx-Reloaded" "PUT_YOUR_DIRECTORY_HERE\Xbox\Cxbx-Reloaded" "Release" 
     Update-Emu "Deecy" "GitHub" "Senryoku/Deecy" "PUT_YOUR_DIRECTORY_HERE\DreamCast\Deecy" "x86_64-windows\.zip" 
     Update-Emu "DeSmuME" "DeSmuME_Fallback" "" "PUT_YOUR_DIRECTORY_HERE\Nintendo DS\DeSmuME-VS2022-x64-Release" ""    
@@ -1698,7 +1713,9 @@ try {
 
     Write-Host "`n  $((T 'PressEnter'))..." -ForegroundColor Yellow
     try {
-        $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+        do {
+            $k = [Console]::ReadKey($true)
+        } while ($k.Key -ne [ConsoleKey]::Enter)
     } catch {
         Read-Host
     }

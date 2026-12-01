@@ -8,6 +8,39 @@
 
 ---
 
+## [18.30] - 2026-12-01
+
+### Added
+* **Multi-Layer Official Resolver for Ryujinx & Ryujinx-Canary:**
+  * Restored priority for the official `update.ryujinx.app` API (5s timeout) pointing directly to the new official Forgejo repositories (`git.ryujinx.app/projects/Ryubing/releases` and `git.ryujinx.app/Ryubing/Canary/releases`).
+  * Added direct Forgejo HTML scraping as a secondary fallback layer, while retaining the `ewigl/ryubing-canary-mirror` community mirror as a third redundancy layer for Canary.
+  * Removed dead/404 legacy repositories (`GRID0-net/GRID0-ryujinx` and `NextendoNetwork/Ryujinx-Nextendo`).
+* **Automatic GitHub Releases Fallback for Gearboy & GearSystem:**
+  * The `Scrape` engine now automatically falls back to official GitHub Releases (`drhelius/Gearboy` and `drhelius/Gearsystem` matching `windows-x64.zip`) if `nightly.link` is unavailable.
+
+### Improved
+* **Instant Download Launch & Network Precision:**
+  * Removed the redundant synchronous `HEAD` request executed before every download in `Update-Emu`, eliminating up to 5 seconds of unnecessary wait time per file and starting transfers immediately via the persistent `HttpClient`.
+  * Added `-TimeoutSec 5` on the initial 7-Zip check (`7-zip.org`) and standardized timeouts across API/Web Scraper calls to prevent queue stalls.
+  * Accurate final file size in MB read directly from the written disk file upon download completion.
+* **Clean Native Language Header Display:**
+  * Removed the redundant `[Language / Idioma: ...]` label.
+  * Added the `'LangHeader'` key across all 10 language dictionaries, displaying only the native OS language label (e.g., `[Language: English]`, `[Idioma: Português]`, `[Idioma: Español]`, `[Langue: Français]`, `[Sprache: Deutsch]`, etc.).
+* **Enhanced Security & Persistent Console Window:**
+  * Pre-download `http(s)://` URL scheme validation.
+  * Safety guard in `Extract-And-Flatten`: existing `.exe` and `.dll` files are only removed after verifying that the temporary extraction directory exists and contains valid files (`Count -gt 0`), preventing data loss on empty archives.
+  * Hardened `finally` exit block: closing now explicitly requires pressing the `ENTER` key (`[ConsoleKey]::Enter`) after input buffer draining, ensuring accidental keystrokes never close the summary window.
+* **Updated Documentation:**
+  * Full update of `README.md`, `README-PT-BR.md`, `README-EN.md`, `AGENTS*.md`, and `.bat` launchers to version `18.30`.
+
+### Fixed
+* **EmulationStation-DE (ES-DE) Restored:**
+  * Due to Cloudflare `HTTP 403` blocks on the GitLab API, the `GitLab_API` engine was rewritten to fetch the official portable package (`x64_Portable.zip`) directly from `https://es-de.org/`, keeping the GitLab API as a secondary fallback.
+* **Citron-Neo Disabled (GitHub DMCA HTTP 451):**
+  * The `citron-neo/CI`, `citron-neo/emulator`, and `citron-neo/PR` repositories were taken down via DMCA (`HTTP 451`), and `git.citron-emu.org` is offline. The `Citron-Neo` entry was commented out from the active queue to prevent false failure counts while keeping `"citron*"` in the automatic process termination list.
+
+---
+
 ## 🚀 [18.20] - 2026-10-15
 
 ### Added
