@@ -1112,6 +1112,25 @@ try {
                 if ($Name -eq "PCSX2") { $Urls += "https://github.com/PCSX2/pcsx2_patches/releases/latest/download/patches.zip" } 
                 if ($DirectLink) { $Urls += $DirectLink } 
             } 
+            elseif ($Type -eq "Citron_Forgejo") {
+                try {
+                    $cRel = Invoke-RestMethod -Uri "https://git.mythrax-rs.org/api/v1/repos/$Repo/releases/tags/$DirectLink" -Headers $Header -TimeoutSec 8 -ErrorAction Stop
+                    $cAsset = $cRel.assets | Where-Object { $_.name -match $FileKeyword -and $_.name -match "\.zip$" } | Select-Object -First 1
+                    if ($cAsset) { $Urls += $cAsset.browser_download_url }
+                } catch {
+                    try {
+                        $cHtml = (Invoke-WebRequest -Uri "https://git.mythrax-rs.org/$Repo/releases/tag/$DirectLink" -UseBasicParsing -UserAgent $UA_Chrome -TimeoutSec 8 -ErrorAction Stop).Content
+                        $cm = [regex]::Matches($cHtml, 'href="([^"]*releases/download/[^"]*\.zip)"')
+                        foreach ($m in $cm) {
+                            $dl = $m.Groups[1].Value
+                            if ($dl -match $FileKeyword) {
+                                $Urls += if ($dl -match "^http") { $dl } else { "https://git.mythrax-rs.org$dl" }
+                                break
+                            }
+                        }
+                    } catch {}
+                }
+            }
             elseif ($Type -eq "GitHub_Tag") { 
                 try {
                     $Rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/tags/$DirectLink" -Headers $Header -ErrorAction Stop 
@@ -1625,7 +1644,7 @@ try {
     Update-Emu "BizHawk-dev" "BizHawk_Dev" "TASEmulators/BizHawk" "PUT_YOUR_DIRECTORY_HERE\_Outros\BizHawk_devbuild" "" 
     Update-Emu "bsnes" "GitHub" "bsnes-emu/bsnes" "PUT_YOUR_DIRECTORY_HERE\Super Nintendo\Bsnes-Nightly-v115" "windows" 
     Update-Emu "Cemu" "GitHub" "cemu-project/Cemu" "PUT_YOUR_DIRECTORY_HERE\Nintendo Wii U\Cemu" "windows-x64" 
-    # [DESCONTINUADO - DMCA GitHub HTTP 451] Update-Emu "Citron-Neo" "GitHub_Tag" "citron-neo/CI" "PUT_YOUR_DIRECTORY_HERE\Nintendo Switch\Citron-NEO (Nightly)-x64" "windows" "nightly-windows" -IsSwitch
+    Update-Emu "Citron-Neo" "Citron_Forgejo" "Citron-NEO/CI" "PUT_YOUR_DIRECTORY_HERE\Nintendo Switch\Citron-NEO (Nightly)-x64" "windows" "nightly-windows" -IsSwitch
     Update-Emu "Cxbx-Reloaded" "GitHub" "Cxbx-Reloaded/Cxbx-Reloaded" "PUT_YOUR_DIRECTORY_HERE\Xbox\Cxbx-Reloaded" "Release" 
     Update-Emu "Deecy" "GitHub" "Senryoku/Deecy" "PUT_YOUR_DIRECTORY_HERE\DreamCast\Deecy" "x86_64-windows\.zip" 
     Update-Emu "DeSmuME" "DeSmuME_Fallback" "" "PUT_YOUR_DIRECTORY_HERE\Nintendo DS\DeSmuME-VS2022-x64-Release" ""    

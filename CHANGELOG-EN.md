@@ -39,8 +39,8 @@
 ### Fixed
 * **EmulationStation-DE (ES-DE) Restored:**
   * Due to Cloudflare `HTTP 403` blocks on the GitLab API, the `GitLab_API` engine was rewritten to fetch the official portable package (`x64_Portable.zip`) directly from `https://es-de.org/`, keeping the GitLab API as a secondary fallback.
-* **Citron-Neo Disabled (GitHub DMCA HTTP 451):**
-  * The `citron-neo/CI`, `citron-neo/emulator`, and `citron-neo/PR` repositories were taken down via DMCA (`HTTP 451`), and `git.citron-emu.org` is offline. The `Citron-Neo` entry was commented out from the active queue to prevent false failure counts while keeping `"citron*"` in the automatic process termination list.
+* **Citron-Neo Restored via New Official Host (`git.mythrax-rs.org`):**
+  * Following the GitHub DMCA takedown (`HTTP 451`), implemented the new `Citron_Forgejo` engine targeting the project's new official Forgejo host at `https://git.mythrax-rs.org/Citron-NEO/CI` (`nightly-windows` tag), with automatic HTML scraping fallback, restoring all 57 active engines in the suite.
 
 ---
 

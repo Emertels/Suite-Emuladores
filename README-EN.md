@@ -88,9 +88,9 @@ powershell -ExecutionPolicy Bypass -File ".\Baixador de Emuladores de Jogos 18.3
 
 ---
 
-## 📂 Supported Systems & Emulators (56 Engines)
+## 📂 Supported Systems & Emulators (57 Engines)
 
-* **Nintendo (17)**: Eden, Ryujinx, Ryujinx-Canary, Cemu, Dolphin, Azahar (3 branches), DeSmuME, FCEUX, bsnes, Snes9x, SuperSnes9x, SuperZSNES, Project64, Rosalie's Mupen GUI (RMG), mGBA, Gearboy, VisualBoyAdvance-M.
+* **Nintendo (18)**: Citron-Neo, Eden, Ryujinx, Ryujinx-Canary, Cemu, Dolphin, Azahar (3 branches), DeSmuME, FCEUX, bsnes, Snes9x, SuperSnes9x, SuperZSNES, Project64, Rosalie's Mupen GUI (RMG), mGBA, Gearboy, VisualBoyAdvance-M.
 * **Sony (8)**: KytyPS5 (PS5), shadPS4 (PS4), RPCS3 (PS3), PCSX2 (PS2), DuckStation (PS1), PCSX-Redux (PS1), PPSSPP (PSP), Vita3K (PS Vita).
 * **Microsoft (5)**: Xemu (Xbox), Cxbx-Reloaded (Xbox), Xenia Master (Xbox 360), Xenia Canary (Xbox 360), Xenia Edge (Xbox 360).
 * **Sega / Arcade / Retro (19)**: Flycast, Flycast Dojo, Deecy, Ymir (AVX2), Ymir (SSE2), FinalBurn Neo, MAME Official, MAMEUI Classic, MAMEUI Plus!, ARCADE64, MEKA, Mesen, jgenesis, GearSystem, etc.
