@@ -720,15 +720,13 @@ try {
                          
                         try {
                             [Console]::SetCursorPosition($startX, $startY) 
-                            if ($Total -gt 0) {
-                                if ($Total -gt 5MB) {
-                                    Write-Host " ($readMb MB / $totalMb MB) [$([math]::Round(($TotalRead / $Total) * 100))%]   " -NoNewline -ForegroundColor Cyan  
-                                } else {
-                                    Write-Host " ($readMb MB / $totalMb MB)   " -NoNewline -ForegroundColor Cyan  
-                                }
-                            } else { 
-                                Write-Host " ($readMb MB) [Baixando...]   " -NoNewline -ForegroundColor Cyan 
-                            } 
+                            $maxW = try { [Console]::WindowWidth - $startX - 1 } catch { 40 }
+                            $progText = if ($Total -gt 0) {
+                                if ($Total -gt 5MB) { " ($readMb/$totalMb MB) [$([math]::Round(($TotalRead / $Total) * 100))%]   " }
+                                else { " ($readMb/$totalMb MB)   " }
+                            } else { " ($readMb MB) [...]   " }
+                            if ($maxW -gt 5 -and $progText.Length -gt $maxW) { $progText = $progText.Substring(0, $maxW) }
+                            Write-Host $progText -NoNewline -ForegroundColor Cyan
                         } catch {}
                         Update-HUD -Speed $DisplaySpeed -TimeStr ("{0:mm\:ss}" -f ($Now - $GlobalStartTime)) 
                         $LastUpdate = $Now 
