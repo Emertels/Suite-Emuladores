@@ -25,7 +25,10 @@
   * Cálculo exato do tamanho final em MB lido diretamente do arquivo gravado em disco após a conclusão.
 * **Exibição Limpa e Nativa do Idioma no Cabeçalho:**
   * Removida a redundância `[Language / Idioma: Português]`.
-  * Implementada a chave `'LangHeader'` nos 10 dicionários de idioma, exibindo apenas o rótulo nativo correspondente ao sistema operacional (ex.: `[Idioma: Português]`, `[Language: English]`, `[Idioma: Español]`, `[Langue: Français]`, `[Sprache: Deutsch]`, etc.).
+  * Implementada a chave `'LangHeader'` nos 10 dicionários de idioma, exibindo apenas o rótulo nativo correspondente ao sistema operacional.
+  * **Diferenciação Regional de Português:** Detecção automática de cultura do Windows (`CurrentUICulture.Name`) e suporte aos parâmetros `-Lang pt-br` e `-Lang pt-pt`, exibindo `[Idioma: Português (Brasil)]` ou `[Idioma: Português (Portugal)]`.
+* **Inicialização Visual Instantânea:**
+  * O cabeçalho completo da suíte agora é renderizado imediatamente na tela ao abrir o script (antes da consulta online ao `7-zip.org`), eliminando a tela preta inicial.
 * **Segurança Reforçada e Janela Persistente:**
   * Validação prévia de esquema `http(s)://` antes de iniciar qualquer download.
   * Bloqueio de segurança em `Extract-And-Flatten`: arquivos `.exe` e `.dll` existentes só são removidos após confirmar que a pasta temporária de extração existe e contém arquivos válidos (`Count -gt 0`), impedindo perda de dados por arquivos compactados vazios.

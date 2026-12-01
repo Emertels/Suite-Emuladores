@@ -25,7 +25,10 @@
   * Accurate final file size in MB read directly from the written disk file upon download completion.
 * **Clean Native Language Header Display:**
   * Removed the redundant `[Language / Idioma: ...]` label.
-  * Added the `'LangHeader'` key across all 10 language dictionaries, displaying only the native OS language label (e.g., `[Language: English]`, `[Idioma: Português]`, `[Idioma: Español]`, `[Langue: Français]`, `[Sprache: Deutsch]`, etc.).
+  * Added the `'LangHeader'` key across all 10 language dictionaries, displaying only the native OS language label.
+  * **Portuguese Regional Differentiation:** Automatic Windows culture detection (`CurrentUICulture.Name`) and parameter support (`-Lang pt-br` / `-Lang pt-pt`), displaying `[Idioma: Português (Brasil)]` or `[Idioma: Português (Portugal)]`.
+* **Instant UI Startup:**
+  * The suite header is now rendered immediately upon opening (before the online `7-zip.org` check), eliminating any initial blank screen delay.
 * **Enhanced Security & Persistent Console Window:**
   * Pre-download `http(s)://` URL scheme validation.
   * Safety guard in `Extract-And-Flatten`: existing `.exe` and `.dll` files are only removed after verifying that the temporary extraction directory exists and contains valid files (`Count -gt 0`), preventing data loss on empty archives.

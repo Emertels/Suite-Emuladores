@@ -12,8 +12,10 @@ $ProgressPreference = 'SilentlyContinue'
 # MOTOR DE INTERNACIONALIZAÇÃO (10 IDIOMAS GLOBAIS)
 # ==============================================================================
 $SupportedLangs = @('pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'zh', 'ru', 'ko')
+$sysCultureName = [System.Globalization.CultureInfo]::CurrentUICulture.Name
+$Global:PtLabel = if ($sysCultureName -match "(?i)^pt-PT$") { "Português (Portugal)" } else { "Português (Brasil)" }
 
-if (-not $Lang -or $Lang.ToLower() -notin $SupportedLangs) {
+if (-not $Lang) {
     $sysTwoLetter = ([System.Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName).ToLower()
     if ($sysTwoLetter -in $SupportedLangs) {
         $Global:CurrentLang = $sysTwoLetter
@@ -21,13 +23,25 @@ if (-not $Lang -or $Lang.ToLower() -notin $SupportedLangs) {
         $Global:CurrentLang = "en"
     }
 } else {
-    $Global:CurrentLang = $Lang.ToLower()
+    $langLower = $Lang.ToLower()
+    if ($langLower -eq "pt-pt") {
+        $Global:CurrentLang = "pt"
+        $Global:PtLabel = "Português (Portugal)"
+    } elseif ($langLower -eq "pt-br") {
+        $Global:CurrentLang = "pt"
+        $Global:PtLabel = "Português (Brasil)"
+    } elseif ($langLower -in $SupportedLangs) {
+        $Global:CurrentLang = $langLower
+    } else {
+        $sysTwoLetter = ([System.Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName).ToLower()
+        $Global:CurrentLang = if ($sysTwoLetter -in $SupportedLangs) { $sysTwoLetter } else { "en" }
+    }
 }
 
 $Global:I18N = @{
     'pt' = @{
         'LangHeader' = 'Idioma';
-        'LangLabel' = 'Português';
+        'LangLabel' = $Global:PtLabel;
         'Title' = 'ATUALIZADOR DE EMULADORES 18.30';
         'By' =  'By: Emerson';
         'Author' = 'Teles';
@@ -509,6 +523,19 @@ $Global:HttpClient = New-Object System.Net.Http.HttpClient($Handler)
 $Global:HttpClient.DefaultRequestHeaders.Add("User-Agent", $UA_Chrome) 
 $Global:HttpClient.Timeout = [TimeSpan]::FromMinutes(3) # Timeout de segurança 
 
+$Global:HeaderY = try { [Console]::CursorTop } catch { -1 }
+Write-Host "==========================================================================" -ForegroundColor DarkCyan
+Write-Host "0.0 MB/s       " -NoNewline -ForegroundColor DarkGreen
+$TitleText = "      $((T 'Title'))"
+Write-Host $TitleText.PadRight(45) -NoNewline -ForegroundColor Cyan
+Write-Host "  $((T 'By'))" -ForegroundColor White
+Write-Host "$((T 'Time')) 00:00".PadRight(15) -NoNewline -ForegroundColor DarkGreen
+$SessionText = "      $((T 'SessionStarted')) $(Get-Date -Format "dd/MM/yyyy - HH:mm:ss")"
+Write-Host $SessionText.PadRight(45) -NoNewline -ForegroundColor Gray
+Write-Host "       $((T 'Author'))" -ForegroundColor White
+Write-Host "==========================================================================" -ForegroundColor DarkCyan
+Write-Host " [$((T 'LangHeader')): $($Global:I18N[$Global:CurrentLang]['LangLabel'])]`n" -ForegroundColor DarkYellow
+
 # --- RADAR E GESTOR INTELIGENTE DO 7-ZIP ---
 $7zPaths = @("$env:ProgramFiles\7-Zip\7z.exe", "${env:ProgramFiles(x86)}\7-Zip\7z.exe", "$env:SystemDrive\Program Files\7-Zip\7z.exe")
 $7z = $7zPaths | Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -611,19 +638,6 @@ try {
 
     If (!(Test-Path -LiteralPath $TempDir)) { [System.IO.Directory]::CreateDirectory($TempDir) | Out-Null } 
 
-    $Global:HeaderY = try { [Console]::CursorTop } catch { -1 }
-    Write-Host "==========================================================================" -ForegroundColor DarkCyan
-    Write-Host "0.0 MB/s       " -NoNewline -ForegroundColor DarkGreen
-    $TitleText = "      $((T 'Title'))"
-    Write-Host $TitleText.PadRight(45) -NoNewline -ForegroundColor Cyan
-    Write-Host "  $((T 'By'))" -ForegroundColor White
-    Write-Host "$((T 'Time')) 00:00".PadRight(15) -NoNewline -ForegroundColor DarkGreen
-    $SessionText = "      $((T 'SessionStarted')) $(Get-Date -Format "dd/MM/yyyy - HH:mm:ss")"
-    Write-Host $SessionText.PadRight(45) -NoNewline -ForegroundColor Gray
-    Write-Host "       $((T 'Author'))" -ForegroundColor White
-    Write-Host "==========================================================================" -ForegroundColor DarkCyan
-    Write-Host " [$((T 'LangHeader')): $($Global:I18N[$Global:CurrentLang]['LangLabel'])]`n" -ForegroundColor DarkYellow
-     
     $WarnY = try { [Console]::CursorTop } catch { -1 } 
     for ($i = 3; $i -ge 1; $i--) { 
         try { [Console]::SetCursorPosition(0, $WarnY) } catch {}
