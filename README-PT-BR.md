@@ -1,4 +1,4 @@
-﻿# 🕹️ Suíte Inteligente: Baixador e Atualizador de Emuladores (v18.30)
+﻿# 🕹️ Suíte Inteligente: Baixador e Atualizador de Emuladores (v18.40)
 
 <p align="center">
   <a href="README-PT-BR.md"><img src="https://img.shields.io/badge/Documenta%C3%A7%C3%A3o-Portugu%C3%AAs%20(Brasil)-green?style=for-the-badge" alt="PT-BR"></a>
@@ -27,11 +27,11 @@ Suíte profissional e inteligente em **PowerShell** voltada para download autôn
 ## 📸 Demonstração / Interface
 
 <p align="center">
-  <img src="assets/baixador_preview.png" alt="Baixador de Emuladores 18.30" width="850" />
+  <img src="assets/baixador_preview.png" alt="Baixador de Emuladores 18.40" width="850" />
 </p>
 
 <p align="center">
-  <img src="assets/atualizador_preview.png" alt="Atualizador de Emuladores 18.30" width="850" />
+  <img src="assets/atualizador_preview.png" alt="Atualizador de Emuladores 18.40" width="850" />
 </p>
 
 ---
@@ -52,12 +52,12 @@ A automação foi desenvolvida com recursos autônomos de nível profissional:
 
 ## 📌 Diferenças entre os Scripts
 
-* **`Baixador de Emuladores de Jogos 18.30.ps1` (Instalação Direta)**:
+* **`Baixador de Emuladores de Jogos 18.40.ps1` (Instalação Direta)**:
   * Utiliza a variável central `$Base = "C:\Emuladores"`.
   * Cria dinamicamente toda a árvore de diretórios e subpastas caso ainda não existam.
   * Baixa e descompacta tudo diretamente no disco `C:\`, sem necessidade de configurar caminhos manualmente.
   * Ideal para criar uma instalação portátil do zero ou estruturar um novo disco de jogos.
-* **`Atualizador de Emuladores de Jogos 18.30.ps1` (Atualização de Instalação Existente)**:
+* **`Atualizador de Emuladores de Jogos 18.40.ps1` (Atualização de Instalação Existente)**:
   * Trabalha com **caminhos absolutos** pré-definidos para cada emulador.
   * No repositório oficial do GitHub, todos os links utilizam o marcador em inglês e em maiúsculo: **`PUT_YOUR_DIRECTORY_HERE`** (ex: `"PUT_YOUR_DIRECTORY_HERE\Nintendo Wii U\Cemu"`).
   * **Como configurar:** Abra o script no Bloco de Notas ou VS Code, pressione `Ctrl + H` (Substituir) e troque **`PUT_YOUR_DIRECTORY_HERE`** pelo caminho real onde seus emuladores estão instalados (ex: `D:\Games\Emuladores` ou `C:\Emuladores`).
@@ -67,7 +67,7 @@ A automação foi desenvolvida com recursos autônomos de nível profissional:
 
 ## 🌐 Suporte Multilíngue (10 Idiomas Nativos)
 
-A versão 18.30 reconhece **automaticamente** o idioma do seu sistema operacional através de `[System.Globalization.CultureInfo]::CurrentUICulture`:
+A versão 18.40 reconhece **automaticamente** o idioma do seu sistema operacional através de `[System.Globalization.CultureInfo]::CurrentUICulture`:
 
 * 🇧🇷 **Português (`pt`)**
 * 🇺🇸 **Inglês (`en`)** *(Fallback padrão universal)*
@@ -82,8 +82,8 @@ A versão 18.30 reconhece **automaticamente** o idioma do seu sistema operaciona
 
 ### Como forçar manualmente um idioma:
 ```powershell
-powershell -ExecutionPolicy Bypass -File ".\Atualizador de Emuladores de Jogos 18.30.ps1" -Lang es
-powershell -ExecutionPolicy Bypass -File ".\Baixador de Emuladores de Jogos 18.30.ps1" -Lang en
+powershell -ExecutionPolicy Bypass -File ".\Atualizador de Emuladores de Jogos 18.40.ps1" -Lang es
+powershell -ExecutionPolicy Bypass -File ".\Baixador de Emuladores de Jogos 18.40.ps1" -Lang en
 ```
 
 ---
@@ -107,8 +107,8 @@ powershell -ExecutionPolicy Bypass -File ".\Baixador de Emuladores de Jogos 18.3
 2. **Execução Direta**:
    * Dê um duplo clique nos arquivos `.bat` (`Baixador-de-Emuladores.bat` ou `Atualizador-de-Emuladores.bat`), ou execute via terminal:
      ```powershell
-     powershell -ExecutionPolicy Bypass -File "Atualizador de Emuladores de Jogos 18.30.ps1"
-     powershell -ExecutionPolicy Bypass -File "Baixador de Emuladores de Jogos 18.30.ps1"
+     powershell -ExecutionPolicy Bypass -File "Atualizador de Emuladores de Jogos 18.40.ps1"
+     powershell -ExecutionPolicy Bypass -File "Baixador de Emuladores de Jogos 18.40.ps1"
      ```
 
 ---

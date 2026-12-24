@@ -8,6 +8,24 @@
 
 ---
 
+## [18.40] - 2026-12-24
+
+### Added
+* **Automatic PlayStation Vita Firmware (`Vita3K`):**
+  * Automatically downloads the official Sony `PSVUPDAT.PUP` firmware from PlayStation's official support page, with direct fallback to Sony's official CDN (`dus01.psv.update.playstation.net`).
+  * Placed automatically in `firmware\PSVUPDAT.PUP` inside the `Vita3K` directory (skipped if already present and valid).
+* **Automatic PSP Firmware (`PPSSPP`):**
+  * Automatically downloads the official Sony PSP 6.61 firmware (`EBOOT.PBP`) from Sony's official update server (`du01.psp.update.playstation.org`).
+  * Placed automatically in `memstick\PSP\GAME\UPDATE\EBOOT.PBP` inside the `PPSSPP` directory (skipped if already present and valid).
+
+### Fixed
+* **Citron-Neo Hardened Against Cloudflare Blocks (`HTTP 403`):**
+  * Added an automatic `curl.exe` fallback to the `Citron_Forgejo` engine (`git.mythrax-rs.org/Citron-NEO/CI`), bypassing Cloudflare TLS/User-Agent restrictions when querying the Forgejo API.
+* **Global Version Bump to 18.40:**
+  * Updated titles across all 10 languages, `.bat` launchers, `README*.md`, `AGENTS*.md`, and `CHANGELOG*.md`.
+
+---
+
 ## [18.30] - 2026-12-01
 
 ### Added

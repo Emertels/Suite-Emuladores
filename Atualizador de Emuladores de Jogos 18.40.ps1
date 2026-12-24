@@ -42,7 +42,7 @@ $Global:I18N = @{
     'pt' = @{
         'LangHeader' = 'Idioma';
         'LangLabel' = $Global:PtLabel;
-        'Title' = 'ATUALIZADOR DE EMULADORES 18.30';
+        'Title' = 'ATUALIZADOR DE EMULADORES 18.40';
         'By' =  'By: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sessão iniciada:';
@@ -88,7 +88,7 @@ $Global:I18N = @{
     'en' = @{
         'LangHeader' = 'Language';
         'LangLabel' = 'English';
-        'Title' = 'EMULATOR UPDATER 18.30';
+        'Title' = 'EMULATOR UPDATER 18.40';
         'By' =  'By: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Session started:';
@@ -134,7 +134,7 @@ $Global:I18N = @{
     'es' = @{
         'LangHeader' = 'Idioma';
         'LangLabel' = 'Español';
-        'Title' = 'ACTUALIZADOR DE EMULADORES 18.30';
+        'Title' = 'ACTUALIZADOR DE EMULADORES 18.40';
         'By' = 'Por: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sesión iniciada:';
@@ -180,7 +180,7 @@ $Global:I18N = @{
     'fr' = @{
         'LangHeader' = 'Langue';
         'LangLabel' = 'Français';
-        'Title' = 'MISE À JOUR D''ÉMULATEURS 18.30';
+        'Title' = 'MISE À JOUR D''ÉMULATEURS 18.40';
         'By' = 'Par : Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Session commencée :';
@@ -226,7 +226,7 @@ $Global:I18N = @{
     'de' = @{
         'LangHeader' = 'Sprache';
         'LangLabel' = 'Deutsch';
-        'Title' = 'EMULATOR-AKTUALISIERER 18.30';
+        'Title' = 'EMULATOR-AKTUALISIERER 18.40';
         'By' = 'Von: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sitzung gestartet:';
@@ -272,7 +272,7 @@ $Global:I18N = @{
     'it' = @{
         'LangHeader' = 'Lingua';
         'LangLabel' = 'Italiano';
-        'Title' = 'AGGIORNATORE DI EMULATORI 18.30';
+        'Title' = 'AGGIORNATORE DI EMULATORI 18.40';
         'By' = 'Di: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Sessione avviata:';
@@ -318,7 +318,7 @@ $Global:I18N = @{
     'ja' = @{
         'LangHeader' = '言語';
         'LangLabel' = '日本語';
-        'Title' = 'エミュレータアップデータ 18.30';
+        'Title' = 'エミュレータアップデータ 18.40';
         'By' = '作成者: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'セッション開始:';
@@ -364,7 +364,7 @@ $Global:I18N = @{
     'zh' = @{
         'LangHeader' = '语言';
         'LangLabel' = '简体中文';
-        'Title' = '模拟器更新器 18.30';
+        'Title' = '模拟器更新器 18.40';
         'By' = '作者: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = '会话已启动:';
@@ -410,7 +410,7 @@ $Global:I18N = @{
     'ru' = @{
         'LangHeader' = 'Язык';
         'LangLabel' = 'Русский';
-        'Title' = 'ОБНОВИТЕЛЬ ЭМУЛЯТОРОВ 18.30';
+        'Title' = 'ОБНОВИТЕЛЬ ЭМУЛЯТОРОВ 18.40';
         'By' = 'Автор: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = 'Сессия начата:';
@@ -456,7 +456,7 @@ $Global:I18N = @{
     'ko' = @{
         'LangHeader' = '언어';
         'LangLabel' = '한국어';
-        'Title' = '에뮬레이터 업데이터 18.30';
+        'Title' = '에뮬레이터 업데이터 18.40';
         'By' = '제작: Emerson';
         'Author' = 'Teles';
         'SessionStarted' = '세션 시작됨:';
@@ -1115,7 +1115,18 @@ try {
                     $cRel = Invoke-RestMethod -Uri "https://git.mythrax-rs.org/api/v1/repos/$Repo/releases/tags/$DirectLink" -Headers $Header -TimeoutSec 8 -ErrorAction Stop
                     $cAsset = $cRel.assets | Where-Object { $_.name -match $FileKeyword -and $_.name -match "\.zip$" } | Select-Object -First 1
                     if ($cAsset) { $Urls += $cAsset.browser_download_url }
-                } catch {
+                } catch {}
+                if ($Urls.Count -eq 0) {
+                    try {
+                        $curlJson = (& curl.exe -s -m 10 -A $UA_Chrome "https://git.mythrax-rs.org/api/v1/repos/$Repo/releases/tags/$DirectLink") -join "`n"
+                        if ($curlJson -and $curlJson.TrimStart().StartsWith("{")) {
+                            $cRel = $curlJson | ConvertFrom-Json
+                            $cAsset = $cRel.assets | Where-Object { $_.name -match $FileKeyword -and $_.name -match "\.zip$" } | Select-Object -First 1
+                            if ($cAsset) { $Urls += $cAsset.browser_download_url }
+                        }
+                    } catch {}
+                }
+                if ($Urls.Count -eq 0) {
                     try {
                         $cHtml = (Invoke-WebRequest -Uri "https://git.mythrax-rs.org/$Repo/releases/tag/$DirectLink" -UseBasicParsing -UserAgent $UA_Chrome -TimeoutSec 8 -ErrorAction Stop).Content
                         $cm = [regex]::Matches($cHtml, 'href="([^"]*releases/download/[^"]*\.zip)"')
@@ -1619,6 +1630,47 @@ try {
 
                     Set-ItemProperty -Path $Pj64RegPath -Name "user" -Value $Pj64Key -Type Binary -Force -ErrorAction SilentlyContinue 
                     Write-Host (T 'OkVip') -ForegroundColor Green 
+                }
+            }
+
+            if ($Name -eq "Vita3K") {
+                try {
+                    $VitaFwDir = Join-Path $ExtractPath "firmware"
+                    $VitaFwFile = Join-Path $VitaFwDir "PSVUPDAT.PUP"
+                    if (-not (Test-Path -LiteralPath $VitaFwFile) -or (Get-Item -LiteralPath $VitaFwFile).Length -lt 50MB) {
+                        if (!(Test-Path -LiteralPath $VitaFwDir)) { [System.IO.Directory]::CreateDirectory($VitaFwDir) | Out-Null }
+                        $VitaFwUrl = "http://dus01.psv.update.playstation.net/update/psv/image/2022_0209/rel_f2c7b12fe85496ec88a0391b514d6e3b/PSVUPDAT.PUP"
+                        try {
+                            $sonyHtml = (Invoke-WebRequest -Uri "https://www.playstation.com/en-us/support/hardware/psvita/system-software/" -UseBasicParsing -UserAgent $UA_Chrome -TimeoutSec 6 -ErrorAction Stop).Content
+                            if ($sonyHtml -match '(https?://[^"''\s]*PSVUPDAT\.PUP)') { $VitaFwUrl = $matches[1] }
+                        } catch {}
+                        Write-Host (T 'Downloading' 'PSVUPDAT.PUP') -NoNewline -ForegroundColor White
+                        $LBaixY = try { [Console]::CursorTop } catch { -1 }
+                        Custom-Download -Url $VitaFwUrl -Path $VitaFwFile -UA $UA_Chrome
+                        $vfSize = [Math]::Round((Get-Item -LiteralPath $VitaFwFile).Length / 1MB, 2)
+                        try { [Console]::SetCursorPosition(0, $LBaixY); Write-Host "$((T 'Downloaded' 'PSVUPDAT.PUP' $vfSize))".PadRight(([Console]::WindowWidth - 1)) -ForegroundColor White } catch {}
+                        Write-Host (T 'OkFw') -ForegroundColor Green
+                    }
+                } catch {
+                    Write-Host (T 'ErrFirmware' (T 'NetworkFail')) -ForegroundColor Red
+                }
+            }
+            if ($Name -eq "PPSSPP") {
+                try {
+                    $PspFwDir = Join-Path $ExtractPath "memstick\PSP\GAME\UPDATE"
+                    $PspFwFile = Join-Path $PspFwDir "EBOOT.PBP"
+                    if (-not (Test-Path -LiteralPath $PspFwFile) -or (Get-Item -LiteralPath $PspFwFile).Length -lt 10MB) {
+                        if (!(Test-Path -LiteralPath $PspFwDir)) { [System.IO.Directory]::CreateDirectory($PspFwDir) | Out-Null }
+                        $PspFwUrl = "http://du01.psp.update.playstation.org/update/psp/image/us/2014_1212_6be8878f475ac5b1a499b95ab2f7d301/EBOOT.PBP"
+                        Write-Host (T 'Downloading' 'EBOOT.PBP (PSP 6.61)') -NoNewline -ForegroundColor White
+                        $LBaixY = try { [Console]::CursorTop } catch { -1 }
+                        Custom-Download -Url $PspFwUrl -Path $PspFwFile -UA $UA_Chrome
+                        $pfSize = [Math]::Round((Get-Item -LiteralPath $PspFwFile).Length / 1MB, 2)
+                        try { [Console]::SetCursorPosition(0, $LBaixY); Write-Host "$((T 'Downloaded' 'EBOOT.PBP (PSP 6.61)' $pfSize))".PadRight(([Console]::WindowWidth - 1)) -ForegroundColor White } catch {}
+                        Write-Host (T 'OkFw') -ForegroundColor Green
+                    }
+                } catch {
+                    Write-Host (T 'ErrFirmware' (T 'NetworkFail')) -ForegroundColor Red
                 }
             }
         } catch {  
