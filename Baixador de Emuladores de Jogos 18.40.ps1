@@ -686,7 +686,7 @@ try {
         $startX = [Console]::CursorLeft; $startY = [Console]::CursorTop; $StartTime = Get-Date 
         try { 
             if ($Url -match "git\.mythrax-rs\.org") {
-                & curl.exe -f -s -L -m 120 -A $UA -o "$Path" "$Url"
+                & curl.exe -f -s -L -m 120 -o "$Path" "$Url"
                 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $Path)) { throw "Falha no download via curl (Citron)" }
                 if ($Path -match "\.(zip|7z|exe)$") { & $7z t "$Path" 2>&1 | Out-Null; if ($LASTEXITCODE -ne 0) { throw "Corrompido" } }
                 return
@@ -1152,7 +1152,7 @@ $Urls = @(); $UA = $UA_Chrome
                 } catch {}
                 if ($Urls.Count -eq 0) {
                     try {
-                        $curlJson = (& curl.exe -s -m 10 -A $UA_Chrome "https://git.mythrax-rs.org/api/v1/repos/$Repo/releases/tags/$DirectLink") -join "`n"
+                        $curlJson = (& curl.exe -s -m 10 "https://git.mythrax-rs.org/api/v1/repos/$Repo/releases/tags/$DirectLink") -join "`n"
                         if ($curlJson -and $curlJson.TrimStart().StartsWith("{")) {
                             $cRel = $curlJson | ConvertFrom-Json
                             $cAsset = $cRel.assets | Where-Object { $_.name -match $FileKeyword -and $_.name -match "\.zip$" } | Select-Object -First 1
