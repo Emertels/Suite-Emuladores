@@ -1725,7 +1725,6 @@ try {
     Update-Emu "GearSystem" "Scrape" "" "PUT_YOUR_DIRECTORY_HERE\MegaDrive-MasterSystem-GameGear\GearSystem" "" "https://nightly.link/drhelius/Gearsystem/workflows/gearsystem/master" 
     Update-Emu "jgenesis" "GitHub" "jsgroth/jgenesis" "PUT_YOUR_DIRECTORY_HERE\_Outros\jgenesis" "windows.*x86_64.*\.zip|windows.*\.zip" 
     Update-Emu "KytyPS5" "GitHub" "KytyPS5/KytyPS5" "PUT_YOUR_DIRECTORY_HERE\Playstation 5\KytyPS5" "Windows.*\.zip|win.*\.zip"
-
     Update-Emu "MAME Oficial" "MAME_Oficial" "" "PUT_YOUR_DIRECTORY_HERE\Arcade\MAME Oficial" "" 
     Update-Emu "MAMEUI64 Classic" "MAMEUI_Classic" "" "PUT_YOUR_DIRECTORY_HERE\Arcade\MAMEUI64 Classic" "" 
     Update-Emu "MAMEUI64 Plus!" "MAMEUI_Plus" "" "PUT_YOUR_DIRECTORY_HERE\Arcade\MAMEUI64 Plus!" "" 

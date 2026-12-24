@@ -1753,7 +1753,6 @@ $Urls = @(); $UA = $UA_Chrome
     Update-Emu "GearSystem" "Scrape" "" "$Base\MegaDrive-MasterSystem-GameGear\GearSystem" "" "https://nightly.link/drhelius/Gearsystem/workflows/gearsystem/master" 
     Update-Emu "jgenesis" "GitHub" "jsgroth/jgenesis" "$Base\_Outros\jgenesis" "windows.*x86_64.*\.zip|windows.*\.zip" 
     Update-Emu "KytyPS5" "GitHub" "KytyPS5/KytyPS5" "$Base\Playstation 5\KytyPS5" "Windows.*\.zip|win.*\.zip"
-
     Update-Emu "MAME Oficial" "MAME_Oficial" "" "$Base\Arcade\MAME Oficial" "" 
     Update-Emu "MAMEUI64 Classic" "MAMEUI_Classic" "" "$Base\Arcade\MAMEUI64 Classic" "" 
     Update-Emu "MAMEUI64 Plus!" "MAMEUI_Plus" "" "$Base\Arcade\MAMEUI64 Plus!" "" 
