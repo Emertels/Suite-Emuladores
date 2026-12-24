@@ -1065,7 +1065,28 @@ try {
         try { 
             $Urls = @(); $UA = $UA_Chrome 
             if ($Type -eq "Direct") { 
-                $Urls += $DirectLink 
+                if ($Name -eq "Azahar-Master" -and $DirectLink -match "nightly\.link") {
+                    $nlOk = $false
+                    try {
+                        $nlReq = [System.Net.WebRequest]::Create($DirectLink)
+                        $nlReq.Method = "HEAD"; $nlReq.Timeout = 4000; $nlReq.UserAgent = $UA_Chrome
+                        $nlRes = $nlReq.GetResponse(); $nlRes.Close(); $nlOk = $true
+                    } catch {}
+                    if ($nlOk) {
+                        $Urls += $DirectLink
+                    } else {
+                        try {
+                            $azRels = Invoke-RestMethod -Uri "https://api.github.com/repos/azahar-emu/azahar/releases?per_page=3" -Headers $Header -TimeoutSec 6 -ErrorAction Stop
+                            foreach ($ar in $azRels) {
+                                $azAsset = $ar.assets | Where-Object { $_.name -match "windows-msvc.*\.zip$" -and $_.name -notmatch "installer" } | Select-Object -First 1
+                                if ($azAsset) { $Urls += $azAsset.browser_download_url; break }
+                            }
+                        } catch {}
+                        if ($Urls.Count -eq 0) { $Urls += $DirectLink }
+                    }
+                } else {
+                    $Urls += $DirectLink
+                }
                 if ($Name -eq "DuckStation") {
                     $Urls += "https://github.com/duckstation/chtdb/releases/download/latest/cheats.zip"
                     $Urls += "https://github.com/duckstation/chtdb/releases/download/latest/patches.zip"
