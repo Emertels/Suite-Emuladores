@@ -521,7 +521,7 @@ $Handler = New-Object System.Net.Http.HttpClientHandler
 $Handler.AutomaticDecompression = [System.Net.DecompressionMethods]::GZip -bor [System.Net.DecompressionMethods]::Deflate
 $Global:HttpClient = New-Object System.Net.Http.HttpClient($Handler)
 $Global:HttpClient.DefaultRequestHeaders.Add("User-Agent", $UA_Chrome) 
-$Global:HttpClient.Timeout = [TimeSpan]::FromMinutes(3) # Timeout de segurança 
+$Global:HttpClient.Timeout = [TimeSpan]::FromSeconds(45) # Fail-fast timeout 
 
 $Global:HeaderY = try { [Console]::CursorTop } catch { -1 }
 Write-Host "==========================================================================" -ForegroundColor DarkCyan
@@ -670,6 +670,12 @@ try {
         param($Url, $Path, $UA) 
         $startX = [Console]::CursorLeft; $startY = [Console]::CursorTop; $StartTime = Get-Date 
         try { 
+            if ($Url -match "git\.mythrax-rs\.org") {
+                & curl.exe -f -s -L -m 120 -A $UA -o "$Path" "$Url"
+                if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $Path)) { throw "Falha no download via curl (Citron)" }
+                if ($Path -match "\.(zip|7z|exe)$") { & $7z t "$Path" 2>&1 | Out-Null; if ($LASTEXITCODE -ne 0) { throw "Corrompido" } }
+                return
+            }
             $Global:HttpClient.DefaultRequestHeaders.Remove("User-Agent") | Out-Null 
             $Global:HttpClient.DefaultRequestHeaders.Add("User-Agent", $UA) 
 
@@ -1065,28 +1071,7 @@ try {
         try { 
             $Urls = @(); $UA = $UA_Chrome 
             if ($Type -eq "Direct") { 
-                if ($Name -eq "Azahar-Master" -and $DirectLink -match "nightly\.link") {
-                    $nlOk = $false
-                    try {
-                        $nlReq = [System.Net.WebRequest]::Create($DirectLink)
-                        $nlReq.Method = "HEAD"; $nlReq.Timeout = 4000; $nlReq.UserAgent = $UA_Chrome
-                        $nlRes = $nlReq.GetResponse(); $nlRes.Close(); $nlOk = $true
-                    } catch {}
-                    if ($nlOk) {
-                        $Urls += $DirectLink
-                    } else {
-                        try {
-                            $azRels = Invoke-RestMethod -Uri "https://api.github.com/repos/azahar-emu/azahar/releases?per_page=3" -Headers $Header -TimeoutSec 6 -ErrorAction Stop
-                            foreach ($ar in $azRels) {
-                                $azAsset = $ar.assets | Where-Object { $_.name -match "windows-msvc.*\.zip$" -and $_.name -notmatch "installer" } | Select-Object -First 1
-                                if ($azAsset) { $Urls += $azAsset.browser_download_url; break }
-                            }
-                        } catch {}
-                        if ($Urls.Count -eq 0) { $Urls += $DirectLink }
-                    }
-                } else {
-                    $Urls += $DirectLink
-                }
+                $Urls += $DirectLink 
                 if ($Name -eq "DuckStation") {
                     $Urls += "https://github.com/duckstation/chtdb/releases/download/latest/cheats.zip"
                     $Urls += "https://github.com/duckstation/chtdb/releases/download/latest/patches.zip"

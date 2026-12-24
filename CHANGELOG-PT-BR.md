@@ -20,7 +20,10 @@
 
 ### Corrigido
 * **Citron-Neo Blindado Contra Bloqueio Cloudflare (`HTTP 403`):**
-  * Adicionado fallback automático via `curl.exe` no motor `Citron_Forgejo` (`git.mythrax-rs.org/Citron-NEO/CI`), contornando bloqueios de TLS/User-Agent do Cloudflare na consulta à API Forgejo.
+  * Adicionado fallback automático via `curl.exe` no motor `Citron_Forgejo` (`git.mythrax-rs.org/Citron-NEO/CI`) **e** no `Custom-Download`, contornando bloqueios de TLS/User-Agent do Cloudflare na consulta e no download direto do pacote Windows.
+* **Timeout Fail-Fast & Azahar-Master Sem Duplicação:**
+  * Reduzido o timeout global de `HttpClient` de 3 minutos para **45 segundos** para detectar links instáveis/offline rapidamente e avançar para o próximo emulador sem travar a fila.
+  * Removido o fallback duplicado no `Azahar-Master` para que ele nunca baixe a mesma release oficial já obtida pelo `Azahar` normal.
 * **Elevação Global de Versão para 18.40:**
   * Atualização de títulos em 10 idiomas globais, inicializadores `.bat`, `README.md`, `README-PT-BR.md`, `README-EN.md`, `AGENTS*.md` e `CHANGELOG*.md`.
 
