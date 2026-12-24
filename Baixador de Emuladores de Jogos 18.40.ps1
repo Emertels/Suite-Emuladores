@@ -89,7 +89,8 @@ $Global:I18N = @{
         'Complement' = 'Complemento';
         'RateLimitBlock' = 'Bloqueio do GitHub';
         'NotFound' = 'Não encontrado';
-        'NetworkFail' = 'Falha de rede'
+        'NetworkFail' = 'Falha de rede';
+        'ErrNightlyLinkOffline' = '  ERRO: Serviço nightly.link offline/instável ({0})'
     };
     'en' = @{
         'LangHeader' = 'Language';
@@ -136,7 +137,8 @@ $Global:I18N = @{
         'Complement' = 'Add-on';
         'RateLimitBlock' = 'GitHub Rate Limit';
         'NotFound' = 'Not found';
-        'NetworkFail' = 'Network failure'
+        'NetworkFail' = 'Network failure';
+        'ErrNightlyLinkOffline' = '  ERROR: nightly.link service offline/unstable ({0})'
     };
     'es' = @{
         'LangHeader' = 'Idioma';
@@ -183,7 +185,8 @@ $Global:I18N = @{
         'Complement' = 'Complemento';
         'RateLimitBlock' = 'Bloqueo de GitHub';
         'NotFound' = 'No encontrado';
-        'NetworkFail' = 'Fallo de red'
+        'NetworkFail' = 'Fallo de red';
+        'ErrNightlyLinkOffline' = '  ERROR: Servicio nightly.link fuera de línea/inestable ({0})'
     };
     'fr' = @{
         'LangHeader' = 'Langue';
@@ -230,7 +233,8 @@ $Global:I18N = @{
         'Complement' = 'Complément';
         'RateLimitBlock' = 'Blocage GitHub';
         'NotFound' = 'Introuvable';
-        'NetworkFail' = 'Échec réseau'
+        'NetworkFail' = 'Échec réseau';
+        'ErrNightlyLinkOffline' = '  ERREUR : Service nightly.link hors ligne/instable ({0})'
     };
     'de' = @{
         'LangHeader' = 'Sprache';
@@ -277,7 +281,8 @@ $Global:I18N = @{
         'Complement' = 'Ergänzung';
         'RateLimitBlock' = 'GitHub-Blockierung';
         'NotFound' = 'Nicht gefunden';
-        'NetworkFail' = 'Netzwerkfehler'
+        'NetworkFail' = 'Netzwerkfehler';
+        'ErrNightlyLinkOffline' = '  FEHLER: nightly.link-Dienst offline/instabil ({0})'
     };
     'it' = @{
         'LangHeader' = 'Lingua';
@@ -324,7 +329,8 @@ $Global:I18N = @{
         'Complement' = 'Componente';
         'RateLimitBlock' = 'Blocco GitHub';
         'NotFound' = 'Non trovato';
-        'NetworkFail' = 'Errore di rete'
+        'NetworkFail' = 'Errore di rete';
+        'ErrNightlyLinkOffline' = '  ERRORE: Servizio nightly.link offline/instabile ({0})'
     };
     'ja' = @{
         'LangHeader' = '言語';
@@ -465,7 +471,8 @@ $Global:I18N = @{
         'Complement' = 'Дополнение';
         'RateLimitBlock' = 'Блокировка GitHub';
         'NotFound' = 'Не найдено';
-        'NetworkFail' = 'Сбой сети'
+        'NetworkFail' = 'Сбой сети';
+        'ErrNightlyLinkOffline' = '  ОШИБКА: Сервис nightly.link недоступен/нестабилен ({0})'
     };
     'ko' = @{
         'LangHeader' = '언어';
@@ -512,7 +519,8 @@ $Global:I18N = @{
         'Complement' = '추가 구성 요소';
         'RateLimitBlock' = 'GitHub 속도 제한';
         'NotFound' = '찾을 수 없음';
-        'NetworkFail' = '네트워크 실패'
+        'NetworkFail' = '네트워크 실패';
+        'ErrNightlyLinkOffline' = '  오류: nightly.link 서비스 오프라인/불안정 ({0})'
     }
 }
 
@@ -1634,7 +1642,9 @@ $Urls = @(); $UA = $UA_Chrome
                     $rawErr = "$_"
                     $cleanErr = if ($rawErr -match "404") { "404" } elseif ($rawErr -match "rate limit") { T 'RateLimitBlock' } else { T 'NetworkFail' }
                     
-                    if ($ItemLabel -match "(?i)graphicPacks|Patches|Cheats") {
+                    if ($Url -match "nightly\.link") {
+                        Write-Host (T 'ErrNightlyLinkOffline' $DisplayName) -ForegroundColor Red
+                    } elseif ($ItemLabel -match "(?i)graphicPacks|Patches|Cheats") {
                         Write-Host (T 'ErrComponent' $ItemLabel $cleanErr) -ForegroundColor Red
                     } else {
                         Write-Host (T 'ErrProcess' $DisplayName) -ForegroundColor Red
