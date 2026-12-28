@@ -5,7 +5,7 @@
   <a href="README-EN.md"><img src="https://img.shields.io/badge/Documentation-English-blue?style=for-the-badge" alt="EN"></a>
   <a href="CHANGELOG-PT-BR.md"><img src="https://img.shields.io/badge/Changelog-PT--BR-purple?style=for-the-badge" alt="Changelog PT-BR"></a>
   <a href="CHANGELOG-EN.md"><img src="https://img.shields.io/badge/Changelog-EN-darkblue?style=for-the-badge" alt="Changelog EN"></a>
-  <a href="#-sistemas-e-softwares-suportados-56-motores"><img src="https://img.shields.io/badge/Emuladores-56%20Motores-cyan?style=for-the-badge" alt="56 Emuladores"></a>
+  <a href="#-sistemas-e-softwares-suportados-57-motores"><img src="https://img.shields.io/badge/Emuladores-57%20Motores-cyan?style=for-the-badge" alt="57 Emuladores"></a>
 </p>
 
 Suíte profissional e inteligente em **PowerShell** voltada para download autônomo, descompactação cirúrgica, extração e atualização silenciosa de um ecossistema com **57 emuladores de jogos, frontends e ferramentas de gerenciamento de ROMs** no Windows.

@@ -8,7 +8,7 @@ Este documento instrui modelos de linguagem, agentes de código e automações s
 
 ### 1. Configuração de Diretórios no Atualizador vs Baixador
 * **No `Atualizador de Emuladores de Jogos 18.40.ps1` (Pasta GitHub)**:
-  * Todos os 56 caminhos do quarto argumento (`$ExtractPath`) nas chamadas `Update-Emu` utilizam o marcador em inglês e em maiúsculas: **`PUT_YOUR_DIRECTORY_HERE`**.
+  * Todos os 57 caminhos do quarto argumento (`$ExtractPath`) nas chamadas `Update-Emu` utilizam o marcador em inglês e em maiúsculas: **`PUT_YOUR_DIRECTORY_HERE`**.
   * Exemplo: `Update-Emu "Cemu" "GitHub" "cemu-project/Cemu" "PUT_YOUR_DIRECTORY_HERE\Nintendo Wii U\Cemu" "windows-x64"`.
   * Qualquer agente ou usuário deve manter essa convenção universal na pasta pública do GitHub para permitir que usuários façam substituição via `Ctrl + H`.
   * O atualizador valida com `Test-Path`; se o diretório não existir, ele reporta `"ERRO: Pasta não encontrada!"` e pula com segurança.

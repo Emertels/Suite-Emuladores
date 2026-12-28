@@ -5,10 +5,10 @@
   <a href="README-EN.md"><img src="https://img.shields.io/badge/Documentation-English-blue?style=for-the-badge" alt="EN"></a>
   <a href="CHANGELOG-PT-BR.md"><img src="https://img.shields.io/badge/Changelog-PT--BR-purple?style=for-the-badge" alt="Changelog PT-BR"></a>
   <a href="CHANGELOG-EN.md"><img src="https://img.shields.io/badge/Changelog-EN-darkblue?style=for-the-badge" alt="Changelog EN"></a>
-  <a href="#-supported-systems--emulators-56-engines"><img src="https://img.shields.io/badge/Emulators-56%20Engines-cyan?style=for-the-badge" alt="56 Emulators"></a>
+  <a href="#-supported-systems--emulators-57-engines"><img src="https://img.shields.io/badge/Emulators-57%20Engines-cyan?style=for-the-badge" alt="57 Emulators"></a>
 </p>
 
-Professional and intelligent **PowerShell** suite designed for autonomous downloading, surgical unpacking, extraction, and silent updating of an ecosystem of **56 game emulators, frontends, and ROM management utilities** on Windows.
+Professional and intelligent **PowerShell** suite designed for autonomous downloading, surgical unpacking, extraction, and silent updating of an ecosystem of **57 game emulators, frontends, and ROM management utilities** on Windows.
 
 ---
 
@@ -129,7 +129,7 @@ Technology, computing, gaming, and system maintenance enthusiast dedicated to so
 - [Microsoft Photos Fix](https://github.com/Emertels/Microsoft-Photos-Fix) — Advanced PowerShell & C# solution fixing fast route startup and photo viewing on Windows.
 - [PSBBN-Translator](https://github.com/Emertels/PSBBN-Translator) — Enterprise translation and localization suite for the PS2 PSBBN Definitive Project in 40 languages.
 - [Silent Hill: Homecoming — PT-BR Translation](https://github.com/Emertels/Silent-Hill-Homecoming-Traducao-PTBR) — Complete Brazilian Portuguese translation and revision for PC.
-- [Suite-Emuladores](https://github.com/Emertels/Suite-Emuladores) — Intelligent PowerShell suite for automated downloads and updates of 56 game emulators & frontends on Windows.
+- [Suite-Emuladores](https://github.com/Emertels/Suite-Emuladores) — Intelligent PowerShell suite for automated downloads and updates of 57 game emulators & frontends on Windows.
 - [ZCode — PT-BR Translation](https://github.com/Emertels/ZCode-Traducao-PTBR) — Full Brazilian Portuguese visual translation and localization for ZCode Desktop.
 
 ### 🌐 Connect with Me & Official Communities
